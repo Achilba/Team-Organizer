@@ -5,11 +5,15 @@ public record PatchNote(string Version, string Date, string[] Lines);
 public static class PatchNotes
 {
     /// <summary>Version courante de l'appli (à incrémenter à chaque compilation livrée).</summary>
-    public const string Current = "0.14.35";
+    public const string Current = "0.14.36";
 
     /// <summary>Du plus récent au plus ancien.</summary>
     public static readonly PatchNote[] All =
     {
+        new("0.14.36", "03/12/2026", new[]
+        {
+            "AMÉLIORÉ — Barre Mini : texte d'aide de la recherche de Zaap raccourci.",
+        }),
         new("0.14.35", "19/11/2026", new[]
         {
             "NOUVEAU — Barre Mini : bascule des Zaaps d'un clic. Le petit bouton à côté de la recherche ouvre les Zaaps dans leur fenêtre ; le bouton « Zaaps » les remet dans la barre (ou réaffiche la fenêtre si tu l'avais masquée). L'option de la page Zaaps suit.",
