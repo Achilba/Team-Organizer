@@ -366,6 +366,8 @@
                     <WrapPanel>
                         <Button Content="Page des versions (GitHub)" Command="{Binding OpenRepoCommand}" Margin="0,0,10,8"/>
                         <Button Content="Notes de version" Command="{Binding PatchNotesCommand}" Margin="0,0,10,8"/>
+                        <Button Content="Créer un raccourci sur le Bureau" Command="{Binding DesktopShortcutCommand}" Margin="0,0,10,8"
+                                ToolTip="Ajoute une icône Team Organizer sur le Bureau (la remplace si elle existe déjà)"/>
                         <Button Content="Ouvrir le dossier de données" Command="{Binding OpenFolderCommand}" Margin="0,0,10,8"/>
                         <Button Content="Copier les infos pour le support" Command="{Binding CopySupportInfoCommand}" Margin="0,0,10,8"
                                 ToolTip="Version, Windows, dossier et dernières lignes du journal d'erreurs : à me coller en cas de bug"/>

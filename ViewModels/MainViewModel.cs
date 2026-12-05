@@ -253,6 +253,7 @@ public class MainViewModel : ObservableObject
     public RelayCommand ImportCommand { get; }
     public RelayCommand ResetAllCommand { get; }
     public RelayCommand OpenFolderCommand { get; }
+    public RelayCommand DesktopShortcutCommand { get; }
     public RelayCommand UndoCommand { get; }
     public RelayCommand CopyErrorLogCommand { get; }
     public RelayCommand OpenRepoCommand { get; }
@@ -377,6 +378,7 @@ public class MainViewModel : ObservableObject
         ImportCommand = new RelayCommand(Import);
         ResetAllCommand = new RelayCommand(ResetAll);
         OpenFolderCommand = new RelayCommand(() => System.Diagnostics.Process.Start("explorer.exe", Storage.Dir));
+        DesktopShortcutCommand = new RelayCommand(CreateDesktopShortcut);
         UndoCommand = new RelayCommand(RunUndo);
         RetrySaveCommand = new RelayCommand(SaveNow);
         CheckUpdateCommand = new RelayCommand(async () => await CheckUpdateAsync(false));
@@ -1020,6 +1022,38 @@ public class MainViewModel : ObservableObject
             Raise(nameof(SaveFailed));
             Status = "Impossible d'enregistrer tes données (disque plein ou dossier verrouillé ?). Tes dernières modifications ne sont pas sauvegardées.";
             Storage.LogError(ex.ToString());
+        }
+    }
+
+    /// <summary>Crée (ou remplace) « Team Organizer.lnk » sur le Bureau, pointant vers l'exe en cours. La mise à jour garde le même chemin, le raccourci reste valable.</summary>
+    private void CreateDesktopShortcut()
+    {
+        try
+        {
+            var exe = Environment.ProcessPath;
+            if (string.IsNullOrEmpty(exe) || !System.IO.File.Exists(exe)) { ShowToast("Raccourci impossible : appli introuvable"); return; }
+            var desktop = Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory);
+            var lnk = System.IO.Path.Combine(desktop, "Team Organizer.lnk");
+            var shellType = Type.GetTypeFromProgID("WScript.Shell");
+            if (shellType == null) { ShowToast("Raccourci impossible sur ce PC"); return; }
+            dynamic shell = Activator.CreateInstance(shellType);
+            try
+            {
+                dynamic sc = shell.CreateShortcut(lnk);
+                sc.TargetPath = exe;
+                sc.WorkingDirectory = System.IO.Path.GetDirectoryName(exe);
+                sc.IconLocation = exe + ",0";
+                sc.Description = "Team Organizer";
+                sc.Save();
+                System.Runtime.InteropServices.Marshal.FinalReleaseComObject(sc);
+            }
+            finally { System.Runtime.InteropServices.Marshal.FinalReleaseComObject(shell); }
+            ShowToast("Raccourci créé sur le Bureau");
+        }
+        catch (Exception ex)
+        {
+            Storage.LogError("Raccourci Bureau : " + ex);
+            ShowToast("Raccourci impossible (voir le journal d'erreurs)");
         }
     }
 
