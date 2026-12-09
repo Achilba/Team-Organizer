@@ -50,6 +50,7 @@ public static class ZaapData
         new("Incarnam · Route des âmes", "-1,-3"),
         new("Koalaks · Cimetière primitif", "-12,19"),
         new("Koalaks · Village des Éleveurs", "-16,1"),
+        new("La Source · Lac originel", "20,67"),
         new("Moon · Plage de la Tortue", "35,12"),
         new("Nimotopia", "-67,29"),
         new("Otomaï · Village côtier", "-46,18"),

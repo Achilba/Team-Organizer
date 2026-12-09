@@ -5,11 +5,15 @@ public record PatchNote(string Version, string Date, string[] Lines);
 public static class PatchNotes
 {
     /// <summary>Version courante de l'appli (à incrémenter à chaque compilation livrée).</summary>
-    public const string Current = "0.14.37";
+    public const string Current = "0.14.38";
 
     /// <summary>Du plus récent au plus ancien.</summary>
     public static readonly PatchNote[] All =
     {
+        new("0.14.38", "09/12/2026", new[]
+        {
+            "NOUVEAU — Zaaps : ajout du Zaap de la Source (Lac originel, 20,67).",
+        }),
         new("0.14.37", "05/12/2026", new[]
         {
             "NOUVEAU — Paramètres, À propos : bouton « Créer un raccourci sur le Bureau ». Le raccourci reste valable après les mises à jour.",
