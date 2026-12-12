@@ -7,7 +7,7 @@ public static class GameLists
 
     public static readonly string[] Classes =
     {
-        "Crâ", "Ecaflip", "Eliotrope", "Eniripsa", "Enutrof", "Féca", "Forgelance", "Huppermage", "Iop", "Osamodas",
+        "Bellaphone", "Crâ", "Ecaflip", "Eliotrope", "Eniripsa", "Enutrof", "Féca", "Forgelance", "Huppermage", "Iop", "Osamodas",
         "Ouginak", "Pandawa", "Roublard", "Sacrieur", "Sadida", "Sram", "Steamer", "Xélor", "Zobal"
     };
 
