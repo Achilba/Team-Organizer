@@ -27,10 +27,12 @@
             </Grid.ColumnDefinitions>
 
             <!-- poignée -->
-            <Path Style="{StaticResource Icon}" Data="{StaticResource IcoGrip}" Stroke="#6B7280" StrokeThickness="3" Width="8" Height="14" Margin="4,0,8,0" ToolTip="Glisser pour déplacer"/>
+            <Path Style="{StaticResource Icon}" Data="{StaticResource IcoGrip}" Stroke="#6B7280" StrokeThickness="3" Width="8" Height="14" Margin="4,0,8,0" ToolTip="Glisser pour déplacer"
+                  Visibility="{Binding MiniShowGrip, Converter={StaticResource BoolVis}}"/>
 
                         <!-- Compacte / complète -->
-            <Button Grid.Column="1" Command="{Binding ToggleCompactCommand}" Width="32" Height="32" MinHeight="0" Padding="0" Margin="0,0,8,0" ToolTip="Barre compacte / complète">
+            <Button Grid.Column="1" Command="{Binding ToggleCompactCommand}" Width="32" Height="32" MinHeight="0" Padding="0" Margin="0,0,8,0" ToolTip="Barre compacte / complète"
+                    Visibility="{Binding MiniShowCompactBtn, Converter={StaticResource BoolVis}}">
                 <Grid>
                 <Path Width="11" Height="11" Stretch="Uniform" Fill="{DynamicResource Text}" Stroke="{DynamicResource Text}" StrokeThickness="2" StrokeLineJoin="Round">
                     <Path.Style>
@@ -93,7 +95,8 @@
                 </ToggleButton.Template>
             </ToggleButton>
 
-            <Border Grid.Column="3" Width="1" Height="20" Background="{DynamicResource Line}" Margin="0,0,8,0"/>
+            <Border Grid.Column="3" Width="1" Height="20" Background="{DynamicResource Line}" Margin="0,0,8,0"
+                    Visibility="{Binding ShowMiniSepLeft, Converter={StaticResource BoolVis}}"/>
 
             <!-- Invitations -->
             <Button x:Name="InvitesBtn" Grid.Column="4" Command="{Binding CopyInvitesCommand}" Height="32" MinHeight="0" Padding="12,0" Margin="0" FontSize="13"
@@ -109,7 +112,7 @@
                           Visibility="{Binding ShowMiniZaap, Converter={StaticResource BoolVis}}"/>
             <!-- Bascule vers la fenêtre Zaaps à part -->
             <Button Grid.Column="6" Command="{Binding DetachZaapCommand}" Width="32" Height="32" MinHeight="0" Padding="0" Margin="0,0,8,0"
-                    ToolTip="Ouvrir les Zaaps dans une fenêtre à part" Visibility="{Binding ShowMiniZaap, Converter={StaticResource BoolVis}}">
+                    ToolTip="Ouvrir les Zaaps dans une fenêtre à part" Visibility="{Binding ShowMiniDetachBtn, Converter={StaticResource BoolVis}}">
                 <Path Style="{StaticResource Icon}" Data="M14,4 L20,4 L20,10 M20,4 L12,12 M18,14 L18,19 A1,1 0 0 1 17,20 L5,20 A1,1 0 0 1 4,19 L4,7 A1,1 0 0 1 5,6 L10,6" Stroke="{DynamicResource Text}" Width="14" Height="14"/>
             </Button>
             <!-- Zaap déporté : bouton qui affiche ou masque la fenêtre Zaaps -->
@@ -163,7 +166,7 @@
 
             <!-- Retour à la fenêtre complète -->
             <Button Grid.Column="9" Command="{Binding ShowMainCommand}" Width="32" Height="32" MinHeight="0" Padding="0" Margin="0" BorderBrush="{DynamicResource Text}"
-                    ToolTip="Revenir à l'interface complète" Visibility="{Binding MiniFull, Converter={StaticResource BoolVis}}">
+                    ToolTip="Revenir à l'interface complète">
                 <Grid>
                     <Path Style="{StaticResource Icon}" Data="{StaticResource IcoCompress}" Stroke="{DynamicResource Text}" Width="14" Height="14"/>
                     <Ellipse Width="10" Height="10" Fill="{DynamicResource Warn}" Stroke="{DynamicResource Side}" StrokeThickness="2" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,-13,-13,0"

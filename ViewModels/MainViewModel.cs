@@ -636,22 +636,51 @@ public class MainViewModel : ObservableObject
     public bool MiniCompact
     {
         get => Data.MiniCompact;
-        set { if (Data.MiniCompact != value) { Data.MiniCompact = value; Raise(); Raise(nameof(MiniFull)); Raise(nameof(ShowMiniZaap)); Raise(nameof(ShowMiniZaapBtn)); Raise(nameof(ShowMiniAlmanax)); Raise(nameof(ShowMiniSeparator)); RequestSave(); MiniSettingsChanged?.Invoke(); } }
+        set { if (Data.MiniCompact != value) { Data.MiniCompact = value; Raise(); Raise(nameof(MiniFull)); MiniLayoutChanged(); } }
     }
     public bool MiniFull => !Data.MiniCompact;
 
     // Éléments de la barre Mini
-    public bool MiniShowSwap { get => Data.MiniShowSwap; set { if (Data.MiniShowSwap != value) { Data.MiniShowSwap = value; Raise(); RequestSave(); } } }
-    public bool MiniShowInvites { get => Data.MiniShowInvites; set { if (Data.MiniShowInvites != value) { Data.MiniShowInvites = value; Raise(); RequestSave(); } } }
+    public bool MiniShowSwap { get => Data.MiniShowSwap; set { if (Data.MiniShowSwap != value) { Data.MiniShowSwap = value; Raise(); MiniLayoutChanged(); } } }
+    public bool MiniShowInvites { get => Data.MiniShowInvites; set { if (Data.MiniShowInvites != value) { Data.MiniShowInvites = value; Raise(); MiniLayoutChanged(); } } }
+    public bool MiniShowGrip { get => Data.MiniShowGrip; set { if (Data.MiniShowGrip != value) { Data.MiniShowGrip = value; Raise(); MiniLayoutChanged(); } } }
+    public bool MiniShowZaapDetachBtn { get => Data.MiniShowZaapDetachBtn; set { if (Data.MiniShowZaapDetachBtn != value) { Data.MiniShowZaapDetachBtn = value; Raise(); MiniLayoutChanged(); } } }
+    /// <summary>Bouton compacte / complète. Le masquer remet la barre en version complète, pour ne pas rester bloqué en compacte.</summary>
+    public bool MiniShowCompactBtn
+    {
+        get => Data.MiniShowCompactBtn;
+        set
+        {
+            if (Data.MiniShowCompactBtn == value) return;
+            Data.MiniShowCompactBtn = value;
+            Raise();
+            if (!value && Data.MiniCompact) MiniCompact = false;
+            MiniLayoutChanged();
+        }
+    }
+    /// <summary>Petit bouton qui ouvre les Zaaps dans leur fenêtre à part.</summary>
+    public bool ShowMiniDetachBtn => ShowMiniZaap && Data.MiniShowZaapDetachBtn;
+    /// <summary>Séparateur entre la partie gauche (compacte, touche étoile) et le reste de la barre.</summary>
+    public bool ShowMiniSepLeft => (Data.MiniShowCompactBtn || Data.MiniShowSwap) &&
+        (Data.MiniShowInvites || ShowMiniZaap || ShowMiniZaapBtn || ShowMiniAlmanax);
+
+    /// <summary>Un élément de la barre Mini a été affiché ou masqué : met à jour ce qui en dépend et la taille de la barre.</summary>
+    private void MiniLayoutChanged()
+    {
+        foreach (var p in new[] { nameof(ShowMiniZaap), nameof(ShowMiniZaapBtn), nameof(ShowMiniDetachBtn), nameof(ShowMiniAlmanax), nameof(ShowMiniSeparator), nameof(ShowMiniSepLeft) })
+            Raise(p);
+        RequestSave();
+        MiniSettingsChanged?.Invoke();
+    }
     public bool MiniShowZaap
     {
         get => Data.MiniShowZaap;
-        set { if (Data.MiniShowZaap != value) { Data.MiniShowZaap = value; Raise(); Raise(nameof(ShowMiniZaap)); Raise(nameof(ShowMiniZaapBtn)); Raise(nameof(ShowMiniSeparator)); RequestSave(); MiniSettingsChanged?.Invoke(); } }
+        set { if (Data.MiniShowZaap != value) { Data.MiniShowZaap = value; Raise(); MiniLayoutChanged(); } }
     }
     public bool MiniShowAlmanax
     {
         get => Data.MiniShowAlmanax;
-        set { if (Data.MiniShowAlmanax != value) { Data.MiniShowAlmanax = value; Raise(); Raise(nameof(ShowMiniAlmanax)); Raise(nameof(ShowMiniSeparator)); RequestSave(); } }
+        set { if (Data.MiniShowAlmanax != value) { Data.MiniShowAlmanax = value; Raise(); MiniLayoutChanged(); } }
     }
     public bool ShowMiniZaap => MiniFull && Data.MiniShowZaap && !Data.DetachedZaap;
     /// <summary>Levé quand l'option « Zaap déporté » change : l'appli montre ou cache la fenêtre Zaaps.</summary>
@@ -681,7 +710,7 @@ public class MainViewModel : ObservableObject
         {
             if (Data.DetachedZaap == value) return;
             Data.DetachedZaap = value;
-            Raise(); Raise(nameof(ShowMiniZaap)); Raise(nameof(ShowMiniZaapBtn)); Raise(nameof(ShowMiniSeparator));
+            Raise(); Raise(nameof(ShowMiniZaap)); Raise(nameof(ShowMiniZaapBtn)); Raise(nameof(ShowMiniDetachBtn)); Raise(nameof(ShowMiniSeparator)); Raise(nameof(ShowMiniSepLeft));
             SaveNow();
             MiniSettingsChanged?.Invoke();
             DetachedZaapChanged?.Invoke();
@@ -1153,7 +1182,7 @@ public class MainViewModel : ObservableObject
         foreach (var p in new[] { nameof(Data), nameof(SwapEnabled), nameof(MiniAlwaysOnTop), nameof(MiniOpacity), nameof(AutoBackup),
                                   nameof(LastBackup), nameof(NoteText), nameof(MainCounter), nameof(SpecialCounter), nameof(Characters),
                                   nameof(RememberMiniPosition), nameof(MiniCompact), nameof(MiniFull), nameof(MiniOpacityText), nameof(ScaleChoice),
-                                  nameof(MiniShowSwap), nameof(MiniShowInvites), nameof(MiniShowZaap), nameof(MiniShowAlmanax), nameof(ShowMiniZaap), nameof(ShowMiniZaapBtn), nameof(ShowMiniAlmanax), nameof(ShowMiniSeparator), nameof(QuietMode), nameof(DetectNewAccounts), nameof(DetachedZaap), nameof(ZaapKeepOpen), nameof(ShowMiniZaap),
+                                  nameof(MiniShowSwap), nameof(MiniShowInvites), nameof(MiniShowZaap), nameof(MiniShowAlmanax), nameof(MiniShowGrip), nameof(MiniShowCompactBtn), nameof(MiniShowZaapDetachBtn), nameof(ShowMiniDetachBtn), nameof(ShowMiniSepLeft), nameof(ShowMiniZaap), nameof(ShowMiniZaapBtn), nameof(ShowMiniAlmanax), nameof(ShowMiniSeparator), nameof(QuietMode), nameof(DetectNewAccounts), nameof(DetachedZaap), nameof(ZaapKeepOpen), nameof(ShowMiniZaap),
                                   nameof(AccentText), nameof(AutoExternalCopy), nameof(ExternalCopyText), nameof(HomeShowChars), nameof(HomeShowShortcuts), nameof(HomeShowInvites), nameof(HomeSwapBottom) })
             Raise(p);
         BuildThemeRows();

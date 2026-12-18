@@ -356,6 +356,9 @@ public class AppData
     public bool RememberMiniPosition { get; set; } = true;
     public bool MiniCompact { get; set; } = false;
     /// <summary>Éléments affichés dans la barre Mini (0.12.7).</summary>
+    public bool MiniShowGrip { get; set; } = true;
+    public bool MiniShowCompactBtn { get; set; } = true;
+    public bool MiniShowZaapDetachBtn { get; set; } = true;
     public bool MiniShowSwap { get; set; } = true;
     public bool MiniShowInvites { get; set; } = true;
     public bool MiniShowZaap { get; set; } = true;

@@ -87,10 +87,16 @@
                     <CheckBox Style="{StaticResource Switch}" Content="Retenir la position de la barre d'un lancement à l'autre" IsChecked="{Binding RememberMiniPosition}" Margin="0,0,0,12"/>
                     <CheckBox Style="{StaticResource Switch}" Content="Toujours au premier plan : la barre Mini n'est jamais masquée par DOFUS" IsChecked="{Binding MiniAlwaysOnTop}" Margin="0,0,0,12"/>
                     <TextBlock Text="À vérifier sur ton PC avec DOFUS en mode fenêtré." Foreground="{DynamicResource Dim}" FontSize="12" Margin="0,0,0,14"/>
-                    <TextBlock Text="Éléments affichés dans la barre" FontFamily="{StaticResource BodyXB}" Margin="0,0,0,8"/>
+                    <TextBlock Text="Éléments affichés dans la barre" FontFamily="{StaticResource BodyXB}" Margin="0,0,0,4"/>
+                    <TextBlock Text="Le bouton de retour à la fenêtre complète reste toujours affiché. Sans poignée, la barre se déplace en la glissant par un espace vide."
+                               Foreground="{DynamicResource Dim}" FontSize="12" TextWrapping="Wrap" Margin="0,0,0,10"/>
+                    <CheckBox Style="{StaticResource Switch}" Content="Poignée de déplacement" IsChecked="{Binding MiniShowGrip}" Margin="0,0,0,8"/>
+                    <CheckBox Style="{StaticResource Switch}" Content="Bouton barre compacte / complète" IsChecked="{Binding MiniShowCompactBtn}" Margin="0,0,0,8"
+                              ToolTip="Le masquer remet la barre en version complète"/>
                     <CheckBox Style="{StaticResource Switch}" Content="Touche étoile (passer au personnage suivant)" IsChecked="{Binding MiniShowSwap}" Margin="0,0,0,8"/>
                     <CheckBox Style="{StaticResource Switch}" Content="Bouton Invitations" IsChecked="{Binding MiniShowInvites}" Margin="0,0,0,8"/>
                     <CheckBox Style="{StaticResource Switch}" Content="Zaap (barre complète)" IsChecked="{Binding MiniShowZaap}" Margin="0,0,0,8"/>
+                    <CheckBox Style="{StaticResource Switch}" Content="Bouton « Zaaps dans une fenêtre à part »" IsChecked="{Binding MiniShowZaapDetachBtn}" Margin="0,0,0,8"/>
                     <CheckBox Style="{StaticResource Switch}" Content="Almanax (barre complète)" IsChecked="{Binding MiniShowAlmanax}" Margin="0,0,0,4"/>
                 </StackPanel>
             </Border>
