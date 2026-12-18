@@ -13,6 +13,14 @@ public class CompareRow
     public bool WinB { get; init; }
 }
 
+/// <summary>Une fenêtre Dofus ouverte dont le personnage n'est pas encore ajouté.</summary>
+public class DetectedWindow
+{
+    public string Name { get; init; } = "";
+    public string Class { get; init; } = "";
+    public string Label => Class == "" ? Name : Name + " · " + Class;
+}
+
 public class CharactersViewModel : ObservableObject
 {
     private readonly MainViewModel _main;
@@ -125,6 +133,14 @@ public class CharactersViewModel : ObservableObject
             NameError = "";
             RaiseCount();
         });
+        ScanWindowsCommand = new RelayCommand(ScanWindows);
+        AddDetectedCommand = new RelayCommand(p =>
+        {
+            if (p is not DetectedWindow w) return;
+            var c = _main.AddFromWindow(w.Name, w.Class);
+            if (c != null) { Selected = c; NameError = ""; RaiseCount(); }
+            ScanWindows();
+        });
         RemoveCharacterCommand = new RelayCommand(() =>
         {
             if (_selected == null || Characters.Count <= 1) return;
@@ -140,6 +156,18 @@ public class CharactersViewModel : ObservableObject
     }
 
     public ObservableCollection<Character> Characters => _main.Characters;
+
+    public ObservableCollection<DetectedWindow> Detected { get; } = new();
+    public bool HasDetected => Detected.Count > 0;
+    public RelayCommand ScanWindowsCommand { get; }
+    public RelayCommand AddDetectedCommand { get; }
+
+    private void ScanWindows()
+    {
+        Detected.Clear();
+        foreach (var (name, cls) in _main.UnaddedWindows()) Detected.Add(new DetectedWindow { Name = name, Class = cls });
+        Raise(nameof(HasDetected));
+    }
 
     private string _nameError = "";
     public string NameError { get => _nameError; set => Set(ref _nameError, value); }
@@ -188,6 +216,7 @@ public class CharactersViewModel : ObservableObject
         RefreshJobs();
         RefreshStuffs();
         RefreshCompare();
+        ScanWindows();
     }
 
     // ───── Métiers ─────

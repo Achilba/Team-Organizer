@@ -5,11 +5,15 @@ public record PatchNote(string Version, string Date, string[] Lines);
 public static class PatchNotes
 {
     /// <summary>Version courante de l'appli (à incrémenter à chaque compilation livrée).</summary>
-    public const string Current = "0.14.39";
+    public const string Current = "0.14.40";
 
     /// <summary>Du plus récent au plus ancien.</summary>
     public static readonly PatchNote[] All =
     {
+        new("0.14.40", "18/12/2026", new[]
+        {
+            "NOUVEAU — Personnages : la ligne « Fenêtres ouvertes » liste les fenêtres Dofus dont le personnage n'est pas encore ajouté (même après « Plus tard » ou « Ne plus proposer »). Un clic l'ajoute avec sa classe.",
+        }),
         new("0.14.39", "12/12/2026", new[]
         {
             "NOUVEAU — La classe Bellaphone est ajoutée à la liste des classes (fiches de personnage, détection des nouvelles fenêtres).",

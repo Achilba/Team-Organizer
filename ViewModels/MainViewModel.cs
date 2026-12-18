@@ -891,6 +891,33 @@ public class MainViewModel : ObservableObject
         return c;
     }
 
+    /// <summary>Fenêtres Dofus ouvertes dont le pseudo n'est pas encore dans la liste (« Plus tard » et « Ne plus proposer » compris).</summary>
+    public List<(string Name, string Class)> UnaddedWindows()
+    {
+        try
+        {
+            return DofusWindows.TitleNames()
+                .Where(t => !Characters.Any(c => string.Equals(c.Name, t.Name, StringComparison.OrdinalIgnoreCase)))
+                .ToList();
+        }
+        catch (Exception ex) { Storage.LogError("Fenêtres non ajoutées : " + ex); return new(); }
+    }
+
+    /// <summary>Ajoute le personnage d'une fenêtre ouverte, avec sa classe si elle est connue, et le retire des pseudos ignorés.</summary>
+    public Character AddFromWindow(string name, string cls)
+    {
+        if (string.IsNullOrWhiteSpace(name) || Characters.Any(c => string.Equals(c.Name, name, StringComparison.OrdinalIgnoreCase))) return null;
+        var c = AddCharacter();
+        c.Name = name;
+        if (!string.IsNullOrEmpty(cls)) c.ClassName = cls;
+        Data.IgnoredAccounts.RemoveAll(n => string.Equals(n, name, StringComparison.OrdinalIgnoreCase));
+        _laterAccounts.Remove(name);
+        CharactersChanged();
+        RequestSave();
+        ShowToast(name + " ajouté");
+        return c;
+    }
+
     /// <summary>Supprime un personnage (au moins un doit rester), avec « Annuler » : ses succès et ses notes sont restaurés.</summary>
     public bool RemoveCharacter(Character c)
     {

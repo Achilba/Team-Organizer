@@ -115,6 +115,25 @@
                             <Button Content="Ajouter un personnage" Command="{Binding AddCharacterCommand}" Margin="0,0,8,0"/>
                             <Button Content="Supprimer ce personnage" Command="{Binding RemoveCharacterCommand}" IsEnabled="{Binding CanRemove}"/>
                         </WrapPanel>
+                        <!-- Fenêtres Dofus ouvertes pas encore ajoutées (y compris « Plus tard » et « Ne plus proposer ») -->
+                        <WrapPanel Margin="0,0,0,10">
+                            <TextBlock Text="Fenêtres ouvertes" Style="{StaticResource Lbl}"/>
+                            <ItemsControl ItemsSource="{Binding Detected}">
+                                <ItemsControl.ItemsPanel>
+                                    <ItemsPanelTemplate><WrapPanel/></ItemsPanelTemplate>
+                                </ItemsControl.ItemsPanel>
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Button Content="{Binding Label}" ContentStringFormat="+ {0}" Margin="0,0,8,6" ToolTip="Ajouter ce personnage à ta liste"
+                                                Command="{Binding DataContext.AddDetectedCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding}"/>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                            <TextBlock Text="Aucune fenêtre Dofus à ajouter" Foreground="{DynamicResource Dim}" VerticalAlignment="Center" Margin="0,0,10,6"
+                                       Visibility="{Binding HasDetected, Converter={StaticResource InvBoolVis}}"/>
+                            <Button Content="Actualiser" Command="{Binding ScanWindowsCommand}" Style="{StaticResource BtnGhost}" Margin="0,0,0,6"
+                                    ToolTip="Cherche les fenêtres Dofus ouvertes dont le personnage n'est pas encore dans ta liste"/>
+                        </WrapPanel>
                         <TextBlock Text="{Binding NameError}" Foreground="{DynamicResource Bad}" FontSize="12.5" Margin="0,0,0,10">
                             <TextBlock.Style>
                                 <Style TargetType="TextBlock">
